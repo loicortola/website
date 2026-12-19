@@ -47,8 +47,9 @@ export default function ProjectsPage() {
             </div>
             {p.images && (
               <div className={`grid ${p.images.length > 1 ? "grid-cols-2" : "grid-cols-1"} items-center gap-3 px-4 lg:w-[44%] lg:bg-muted/50 lg:p-6`}>
-                {p.images.map((img) => (
-                  <figure key={img.src}>
+                {p.images.map((img, i) => (
+                  // Three images: the first, a phone, stands next to the two others
+                  <figure key={img.src} className={p.images?.length === 3 && i === 0 ? "row-span-2" : undefined}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={img.src} alt={img.alt} loading="lazy" className="w-full rounded-lg ring-1 ring-foreground/10" />
                     <figcaption className="mt-1.5 text-xs text-muted-foreground">{img.alt}</figcaption>
