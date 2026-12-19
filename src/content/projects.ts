@@ -13,6 +13,19 @@ export type Project = {
 
 export const featured: Project[] = [
   {
+    slug: "karaband",
+    title: "Karaband",
+    summary: "Live karaoke nights run from the audience's phones: form a band, pick a song, get on stage.",
+    body: "**Karaband** turns a karaoke night into a show. The audience joins from a phone with a code, forms a band with a name and an avatar, then searches the song library and asks for the songs it wants to sing. Everyone follows the running order live, and knows when it's time to head backstage.\n\nThe host runs the night from a control room: accept or refuse requests, reorder the queue by drag and drop, add a band that has no phone, move on to the next one. A venue screen shows who is on stage, who is next and how to join. Everything updates in real time, in French and in English.",
+    website: "https://karaband.com",
+    cover: "/images/karaband-cover.jpg",
+    stack: ["Angular", "Kotlin", "Spring Boot", "Firebase", "PostgreSQL"],
+    images: [
+      { src: "/images/karaband-live.jpg", alt: "The venue screen with the band on stage and the next ones, and a player's phone" },
+      { src: "/images/karaband-host.jpg", alt: "The host's control room: the song on stage, the requests and the running order" },
+    ],
+  },
+  {
     slug: "lika",
     title: "Lika",
     summary: "An open-source deeplink platform: short links on as many domains as you own, managed by your team, your apps and your AI assistant.",
