@@ -19,10 +19,14 @@ export function SiteHeader() {
   const isActive = (href: string) => pathname.startsWith(href.replace(/\/$/, ""));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-lg supports-backdrop-filter:bg-background/70 dark:bg-card/88">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
-        <Link href="/" className="mr-auto font-heading text-base font-semibold tracking-tight">
-          Loïc Ortola
+        <Link href="/" className="mr-auto flex items-center gap-2.5" aria-label="Loïc Ortola, home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/monogram.png" alt="" width={28} height={32} className="h-8 w-auto" />
+          <span className="rounded-md border border-foreground/25 px-2.5 py-0.5 font-heading text-[0.95rem] font-semibold tracking-tight">
+            Loïc Ortola
+          </span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">

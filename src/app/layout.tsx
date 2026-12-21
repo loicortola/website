@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist } from "next/font/google";
+import { JetBrains_Mono, Open_Sans, Outfit } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -7,8 +7,10 @@ import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-heading" });
+// Brand charter type trio: Outfit for titles, Open Sans for text, JetBrains Mono for figures and tags.
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-heading" });
+const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
 
@@ -23,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#edf0ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1b22" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#121b21" },
   ],
 };
 
@@ -41,9 +43,9 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn(geist.variable, archivo.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn(outfit.variable, openSans.variable, jetbrainsMono.variable)}>
       <body className="flex min-h-dvh flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2"

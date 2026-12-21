@@ -4,64 +4,67 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Map palette: sage paper, slate ink, water blue, road ochre. */
+/* Brand charter "Topographic Petrol & Warm Amber". Dark is the main theme. */
 :root {
-  --background: #edf0ea;
-  --foreground: #18262f;
-  --card: #f5f7f3;
-  --card-foreground: #18262f;
-  --popover: #f5f7f3;
-  --popover-foreground: #18262f;
-  --primary: #18262f;
-  --primary-foreground: #edf0ea;
-  --secondary: #dde4d8;
-  --secondary-foreground: #18262f;
-  --muted: #e2e8de;
-  --muted-foreground: #4d5d66;
-  --accent: #dde4d8;
-  --accent-foreground: #18262f;
-  --destructive: #b3261e;
-  --border: #cdd5c8;
-  --input: #c2ccbd;
-  --ring: #2b5b87;
-  --radius: 0.625rem;
+  /* Light Canvas */
+  --background: #f4f6f4;
+  --foreground: #121b21;
+  --card: #ffffff;
+  --card-foreground: #121b21;
+  --popover: #ffffff;
+  --popover-foreground: #121b21;
+  --primary: #121b21;
+  --primary-foreground: #e7ebe4;
+  --secondary: #e6ebe8;
+  --secondary-foreground: #121b21;
+  --muted: #e9eeec;
+  --muted-foreground: #52636d;
+  --accent: #e6ebe8;
+  --accent-foreground: #121b21;
+  --destructive: #b91c1c;
+  --border: #d5dde2;
+  --input: #cbd5e1;
+  --ring: #deb652;
+  --radius: 0.75rem;
 
-  --contour: #aebba6;
-  --water: #2b5b87;
-  --road: #d9a21b;
-  /* Stroke colour of the hero map, applied through a mask. */
-  --map-ink: #4d5d66;
+  --contour: #b9c7cc;
+  /* Links and highlights: deep ochre, readable on the light canvas. */
+  --water: #8c5a12;
+  /* Radar gold: GPS marker, focus, milestones. */
+  --road: #cf9837;
+  --map-ink: #7f98a8;
 }
 
 .dark {
-  --background: #0f1b22;
-  --foreground: #e2e8e1;
-  --card: #15242c;
-  --card-foreground: #e2e8e1;
-  --popover: #15242c;
-  --popover-foreground: #e2e8e1;
-  --primary: #e2e8e1;
-  --primary-foreground: #0f1b22;
-  --secondary: #1d2f37;
-  --secondary-foreground: #e2e8e1;
-  --muted: #1a2b33;
-  --muted-foreground: #97a7ab;
-  --accent: #1d2f37;
-  --accent-foreground: #e2e8e1;
-  --destructive: #f2867d;
-  --border: #253840;
-  --input: #2d434c;
-  --ring: #86b6e0;
+  --background: #121b21; /* Abyss Petrol */
+  --foreground: #e7ebe4; /* Warm Ivory */
+  --card: #141d23; /* Surface Slate */
+  --card-foreground: #e7ebe4;
+  --popover: #18252e;
+  --popover-foreground: #e7ebe4;
+  --primary: #e7ebe4;
+  --primary-foreground: #121b21;
+  --secondary: #18252e; /* Elevated */
+  --secondary-foreground: #e7ebe4;
+  --muted: #18252e;
+  --muted-foreground: #94a3ac; /* Muted Steel */
+  --accent: #1d2c36;
+  --accent-foreground: #e7ebe4;
+  --destructive: #ef4444; /* Coral Error */
+  --border: rgb(231 235 228 / 0.1);
+  --input: rgb(148 163 172 / 0.3);
+  --ring: #deb652;
 
-  --contour: #30464c;
-  --water: #86b6e0;
-  --road: #e6b43a;
-  --map-ink: #7d9197;
+  --contour: #24465d; /* Deep Stem Blue */
+  --water: #deb652; /* Radar Gold */
+  --road: #deb652;
+  --map-ink: #47708a; /* Metallic Arch */
 }
 
 @theme inline {
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
   --color-contour: var(--contour);
   --color-water: var(--water);
   --color-road: var(--road);
@@ -111,17 +114,22 @@
     cursor: pointer;
   }
   ::selection {
-    background: var(--road);
-    color: #18262f;
+    background: rgb(222 182 82 / 0.3);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 }
 
-/* Wide Archivo for page titles: the one loud typographic gesture. */
+/* Outfit Bold titles, as in the charter. */
 .type-display {
   font-family: var(--font-heading);
-  font-stretch: 125%;
-  font-weight: 800;
-  line-height: 0.95;
+  font-weight: 700;
+  line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
@@ -152,31 +160,32 @@
   mask: url("/topo.svg") center / cover no-repeat;
 }
 
-/* The hero pin drops in once the contours have drawn. */
-.pin-reveal {
-  opacity: 0;
-  animation: pin 600ms ease-out 1.5s forwards;
-}
-@keyframes pin {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pin-reveal {
-    animation: none;
-    opacity: 1;
-  }
-}
 
 .prose-map code {
   border-radius: calc(var(--radius) * 0.6);
   background: var(--muted);
   padding: 0.1em 0.35em;
   font-size: 0.9em;
+}
+
+/* Radar marker on the GPS position: a pulsing gold dot. */
+.radar-dot {
+  box-shadow: 0 0 10px var(--road);
+  animation: radar 2.4s ease-in-out infinite;
+}
+@keyframes radar {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.78;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-dot {
+    animation: none;
+  }
 }

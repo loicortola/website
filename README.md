@@ -2,7 +2,7 @@
 
 Personal website, built with Next.js (App Router), Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) and TypeScript, and exported as a fully static site.
 
-UI components live in `src/components/ui/` and are managed with the shadcn CLI (`npx shadcn@latest add <component>`). The green map palette is defined as shadcn theme tokens in `src/app/globals.css`, with a light and a `.dark` variant.
+UI components live in `src/components/ui/` and are managed with the shadcn CLI (`npx shadcn@latest add <component>`). The brand charter ("Topographic Petrol & Warm Amber") is defined as shadcn theme tokens in `src/app/globals.css`: a `.dark` theme, the default, and a light one. Type: Outfit for titles, Open Sans for text, JetBrains Mono for figures and tags. The L+O monogram and the icons (`public/brand/`, `src/app/favicon.ico`, `icon.png`, `apple-icon.png`) are cut from the charter's master PNG.
 
 ## Develop
 
