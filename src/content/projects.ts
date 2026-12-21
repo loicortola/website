@@ -72,6 +72,19 @@ export const featured: Project[] = [
     ],
   },
   {
+    slug: "hagw",
+    title: "HAGW",
+    summary: "Google Assistant and Alexa for Home Assistant, without opening a single port on your home network.",
+    body: "**HAGW**, the Home Assistant Gateway, lets cloud integrations such as Google Assistant and Amazon Alexa reach a Home Assistant that has no inbound port open to the internet. Each home gets its own public HTTPS subdomain and certificate on the gateway, and the Home Assistant integration dials *out* to it over a single encrypted gRPC stream: the gateway receives the voice assistant's call, hands it down the tunnel, and the integration replays it on the local Home Assistant.\n\nOnly the calls of the services you switched on get through. Everything else, from bots scanning for `/api/states` to the Home Assistant interface itself, is answered `404` at the gateway and recorded. A web panel shows whether the home is connected, the calls received per integration over time, and every call with its result, status, timing and caller. It is multi-user, with a super admin who sees each user's statistics but never their calls. The [Home Assistant integration](https://github.com/resourcepool/hagw-integration) is open source, under MIT, and installs through HACS.",
+    website: "https://hagw.link",
+    cover: "/images/hagw-cover.jpg",
+    stack: ["Go", "gRPC", "Next.js", "Python", "Home Assistant"],
+    images: [
+      { src: "/images/hagw-overview.jpg", alt: "The HAGW panel overview: cloud services, gateway and Home Assistant connection, and the calls received over the last 24 hours per integration" },
+      { src: "/images/hagw-activity.jpg", alt: "The HAGW activity log: every call received on the home's subdomain, answered or blocked, with status, timing and caller" },
+    ],
+  },
+  {
     slug: "rxsampler",
     title: "RXSampler",
     summary: "A pad sampler for iPhone and Android: load a bank, tap the pads, play your set.",
