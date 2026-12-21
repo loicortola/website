@@ -202,19 +202,12 @@ export const featured: Project[] = [
 
 export const more: Project[] = [
   {
-    slug: "student-trainings",
-    title: "Student trainings",
-    summary: "Hackathon-style Java and JEE projects for university students.",
-    body: "[Code review scheduler](https://github.com/resourcepool/training-welcomepool) (1 week), [Mood of the month](https://github.com/resourcepool/training-welcomepool-2) (1 week), [Room booking](https://github.com/resourcepool/training-welcomepool-3) (2 weeks), [CV administration](https://github.com/resourcepool/training-welcomepool-cv) (2 weeks).",
-    website: "https://github.com/resourcepool",
-    stack: ["Java", "JEE", "HTML5", "CSS3", "Git"],
-  },
-  {
-    slug: "handson",
-    title: "Hands-on training material",
-    summary: "Workshops you can run on your own.",
-    body: "[Android training](https://github.com/resourcepool/handson-android) and [DevOps, Docker and CI/CD pipeline](https://github.com/resourcepool/handson-your-delivery-pipeline).",
-    stack: ["Java", "Android", "DevOps", "CI"],
+    slug: "this-website",
+    title: "This website",
+    summary: "A statically exported Next.js and shadcn/ui site, rebuilt from a 2018 React and Redux one.",
+    body: "",
+    website: "https://github.com/loicortola/website",
+    stack: ["Next.js", "React", "shadcn/ui", "Tailwind CSS", "TypeScript"],
   },
   {
     slug: "little-bob",
@@ -223,14 +216,6 @@ export const more: Project[] = [
     body: "",
     website: "https://github.com/resourcepool/little-bob",
     stack: ["Java"],
-  },
-  {
-    slug: "this-website",
-    title: "This website",
-    summary: "A statically exported Next.js and shadcn/ui site, rebuilt from a 2018 React and Redux one.",
-    body: "",
-    website: "https://github.com/loicortola/website",
-    stack: ["Next.js", "React", "shadcn/ui", "Tailwind CSS", "TypeScript"],
   },
   {
     slug: "other",

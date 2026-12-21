@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
-import { RadarBadge, TopoMap } from "@/components/TopoMap";
+import { TopoMap } from "@/components/TopoMap";
 import { Section } from "@/components/PageHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { TalkCard } from "@/components/TalkCard";
@@ -16,18 +16,15 @@ export default function Home() {
   return (
     <>
       <section className="relative -mt-14 overflow-hidden border-b pt-14">
-        <TopoMap />
-        <div className="relative mx-auto grid min-h-[min(88dvh,820px)] max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.18fr_0.88fr] lg:py-20">
+        <TopoMap label={[`${lat.toFixed(4)}° N`, `${lng.toFixed(4)}° E, Paris`]} />
+        <div className="relative mx-auto flex min-h-[min(88dvh,820px)] max-w-6xl flex-col justify-end px-4 pt-20 pb-14 sm:px-6 sm:pb-20">
           <div>
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-2.5 rounded-full border bg-card/90 py-1 pr-3.5 pl-1 text-sm">
-                <Avatar className="size-7">
-                  <AvatarImage src={profile.photo} alt="" />
-                  <AvatarFallback>LO</AvatarFallback>
-                </Avatar>
-                {profile.role}
-              </span>
-              <RadarBadge lat={lat} lng={lng} place="Paris" />
+            <div className="flex flex-wrap items-center gap-3">
+              <Avatar className="size-14 ring-2 ring-road/60 ring-offset-2 ring-offset-background">
+                <AvatarImage src={profile.photo} alt="Loïc Ortola" />
+                <AvatarFallback>LO</AvatarFallback>
+              </Avatar>
+              <span className="rounded-full border bg-card/90 px-3.5 py-1 text-sm">{profile.role}</span>
             </div>
             <h1 className="type-display mt-7 text-[clamp(2.9rem,7vw,4.6rem)]">
               Loïc Ortola
@@ -46,7 +43,7 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-            <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-6 sm:grid-cols-4">
+            <dl className="mt-9 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-4 border-t pt-6 sm:grid-cols-4">
               {figures.map((f) => (
                 <div key={f.label}>
                   <dt className="sr-only">{f.label}</dt>
@@ -55,16 +52,6 @@ export default function Home() {
                 </div>
               ))}
             </dl>
-          </div>
-
-          <div className="relative mx-auto hidden w-full max-w-sm flex-col items-center rounded-[20px] border border-road/35 bg-[#121b21] bg-[radial-gradient(circle_at_52%_42%,rgb(36_70_93/0.28),rgb(18_27_33/0.95)_72%)] px-8 pt-10 pb-7 shadow-[0_18px_44px_rgb(4_9_13/0.48)] sm:flex">
-            <picture>
-              <source srcSet="/brand/monogram-lg.webp" type="image/webp" />
-              { }
-              <img src="/brand/monogram-lg.png" alt="Loïc Ortola monogram" width={280} height={320} className="h-auto w-56" />
-            </picture>
-            <p className="mt-6 font-heading text-2xl font-bold tracking-tight text-[#e7ebe4]">Loïc Ortola</p>
-            <p className="mt-1 font-mono text-xs text-[#94a3ac]">Platforms · Automation · AI</p>
           </div>
         </div>
       </section>

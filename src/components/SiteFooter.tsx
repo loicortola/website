@@ -70,7 +70,7 @@ export function SiteFooter() {
       </div>
       <Separator />
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-6 text-xs text-muted-foreground sm:px-6">
-        <p>© {new Date().getFullYear()} Loïc Ortola. All rights reserved.</p>
+        <p>© 2027 Loïc Ortola. All rights reserved.</p>
         <p className="font-mono tabular-nums">
           Paris, {lat.toFixed(4)}° N, {lng.toFixed(4)}° E
         </p>

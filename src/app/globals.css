@@ -168,9 +168,34 @@
   font-size: 0.9em;
 }
 
+/* The hero pin drops in once the contours have drawn. */
+.pin-reveal {
+  opacity: 0;
+  animation: pin 600ms ease-out 1.5s forwards;
+}
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-reveal {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 /* Radar marker on the GPS position: a pulsing gold dot. */
+/* SVG dot: filter for the glow, scale around its own centre. */
 .radar-dot {
-  box-shadow: 0 0 10px var(--road);
+  filter: drop-shadow(0 0 6px var(--road));
+  transform-box: fill-box;
+  transform-origin: center;
   animation: radar 2.4s ease-in-out infinite;
 }
 @keyframes radar {
